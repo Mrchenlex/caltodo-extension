@@ -1,0 +1,284 @@
+/* ===========================
+   CalTodo - Calendar Styles
+   =========================== */
+
+.calendar-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calendar-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 160px;
+  text-align: center;
+}
+
+.view-toggle {
+  display: flex;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  padding: 3px;
+}
+
+.view-btn {
+  padding: 6px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.view-btn.active {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.view-btn:hover:not(.active) {
+  background: var(--bg-hover);
+}
+
+/* 月视图 */
+.calendar-month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calendar-header-cell {
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calendar-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6px 2px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  min-height: 48px;
+}
+
+.calendar-cell:hover {
+  background: var(--bg-hover);
+}
+
+.calendar-cell.other-month {
+  opacity: 0.3;
+}
+
+.calendar-cell.weekend {
+  background: var(--calendar-weekend);
+}
+
+.calendar-cell.today {
+  background: var(--calendar-today-bg);
+  border: 2px solid var(--calendar-today-border);
+}
+
+.calendar-cell.selected {
+  background: var(--calendar-selected-bg);
+}
+
+.calendar-cell.selected .cell-day {
+  color: var(--calendar-selected-text);
+}
+
+.cell-day {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.cell-dots {
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.cell-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--calendar-has-todo);
+}
+
+.cell-dot.completed {
+  background: var(--accent-success);
+  opacity: 0.6;
+}
+
+.cell-dot.priority-high {
+  background: var(--priority-high);
+}
+
+.cell-dot.priority-urgent {
+  background: var(--priority-urgent);
+}
+
+/* 周视图 */
+.calendar-week {
+  display: grid;
+  grid-template-columns: 60px repeat(7, 1fr);
+  gap: 1px;
+  background: var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.week-header-cell {
+  padding: 10px 4px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+}
+
+.week-header-cell .week-day-num {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.week-header-cell.today .week-day-num {
+  color: var(--accent-primary);
+}
+
+.week-time-label {
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  text-align: right;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.week-cell {
+  background: var(--bg-secondary);
+  min-height: 40px;
+  padding: 2px;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.week-cell:hover {
+  background: var(--bg-hover);
+}
+
+.week-todo-chip {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary);
+  color: white;
+  margin-bottom: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.week-todo-chip.completed {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.week-todo-chip.priority-high {
+  background: var(--priority-high);
+}
+
+.week-todo-chip.priority-urgent {
+  background: var(--priority-urgent);
+}
+
+/* 日期待办面板 */
+.day-todos {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.day-todos-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.day-todos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.day-todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.day-todo-item:hover {
+  background: var(--bg-hover);
+}
+
+.day-todo-item .todo-check {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.day-todo-item .todo-text {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.day-todo-item .todo-text.completed {
+  text-decoration: line-through;
+  color: var(--text-tertiary);
+}
+
+.day-todo-item .todo-time {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}

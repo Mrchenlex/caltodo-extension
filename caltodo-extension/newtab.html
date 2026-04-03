@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalTodo - 智能日历待办</title>
+  <link rel="stylesheet" href="css/themes/light.css">
+  <link rel="stylesheet" href="css/themes/dark.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <span class="logo">📅 CalTodo</span>
+      <span class="today-label" id="todayLabel"></span>
+    </div>
+    <div class="top-bar-right">
+      <button class="btn-icon" id="btnStats" title="统计分析">📊</button>
+      <button class="btn-icon" id="btnSync" title="Google Calendar 同步">🔄</button>
+      <button class="btn-icon" id="btnThemeToggle" title="切换主题">🌙</button>
+    </div>
+  </header>
+
+  <!-- 主布局 -->
+  <main class="main-layout">
+    <!-- 左侧面板：输入 + 待办列表 -->
+    <section class="panel-left">
+      <!-- 智能输入区 -->
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea id="todoInput" placeholder="输入待办事项...&#10;例：明天下午3点 开会 #工作 !高&#10;支持自然语言智能解析 📝" rows="3"></textarea>
+          <button class="btn-add" id="btnAdd" title="添加待办">➕</button>
+        </div>
+        <!-- 解析预览 -->
+        <div class="parse-preview" id="parsePreview" style="display:none;">
+          <div class="preview-row">
+            <span class="preview-label">📅 日期</span>
+            <input type="date" id="previewDate">
+          </div>
+          <div class="preview-row">
+            <span class="preview-label">⏰ 时间</span>
+            <input type="time" id="previewTime">
+          </div>
+          <div class="preview-row">
+            <span class="preview-label">📝 内容</span>
+            <input type="text" id="previewContent">
+          </div>
+          <div class="preview-row">
+            <span class="preview-label">🏷️ 标签</span>
+            <input type="text" id="previewTags" placeholder="用逗号分隔">
+          </div>
+          <div class="preview-row">
+            <span class="preview-label">🔥 优先级</span>
+            <select id="previewPriority">
+              <option value="low">低</option>
+              <option value="medium" selected>中</option>
+              <option value="high">高</option>
+              <option value="urgent">紧急</option>
+            </select>
+          </div>
+          <div class="preview-row">
+            <span class="preview-label">🔔 提醒</span>
+            <select id="previewReminder">
+              <option value="none">不提醒</option>
+              <option value="0">准时提醒</option>
+              <option value="5">提前5分钟</option>
+              <option value="15">提前15分钟</option>
+              <option value="30">提前30分钟</option>
+              <option value="60">提前1小时</option>
+            </select>
+          </div>
+          <div class="preview-actions">
+            <button class="btn-confirm" id="btnConfirmAdd">确认添加</button>
+            <button class="btn-cancel" id="btnCancelAdd">取消</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 筛选栏 -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="today">今日</button>
+        <button class="filter-btn" data-filter="upcoming">即将到来</button>
+        <button class="filter-btn" data-filter="completed">已完成</button>
+        <button class="filter-btn" data-filter="overdue">已过期</button>
+      </div>
+
+      <!-- 待办列表 -->
+      <div class="todo-list" id="todoList">
+        <!-- 动态渲染 -->
+      </div>
+    </section>
+
+    <!-- 右侧面板：日历 -->
+    <section class="panel-right">
+      <!-- 日历控制栏 -->
+      <div class="calendar-controls">
+        <div class="calendar-nav">
+          <button class="btn-icon" id="btnPrevMonth">◀</button>
+          <span class="calendar-title" id="calendarTitle"></span>
+          <button class="btn-icon" id="btnNextMonth">▶</button>
+        </div>
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="month">月</button>
+          <button class="view-btn" data-view="week">周</button>
+        </div>
+      </div>
+
+      <!-- 日历主体 -->
+      <div class="calendar-container" id="calendarContainer">
+        <!-- 动态渲染 -->
+      </div>
+
+      <!-- 选中日期的待办 -->
+      <div class="day-todos" id="dayTodos" style="display:none;">
+        <h3 class="day-todos-title" id="dayTodosTitle"></h3>
+        <div class="day-todos-list" id="dayTodosList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 统计分析模态框 -->
+  <div class="modal-overlay" id="statsModal" style="display:none;">
+    <div class="modal-content stats-modal">
+      <div class="modal-header">
+        <h2>📊 统计分析</h2>
+        <button class="btn-icon modal-close" id="btnCloseStats">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-summary" id="statsSummary"></div>
+        <div class="stats-charts">
+          <div class="chart-card">
+            <h3>完成率</h3>
+            <canvas id="chartCompletion" width="250" height="250"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>分类分布</h3>
+            <canvas id="chartCategory" width="250" height="250"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>近7日趋势</h3>
+            <canvas id="chartTrend" width="500" height="250"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Calendar 同步模态框 -->
+  <div class="modal-overlay" id="syncModal" style="display:none;">
+    <div class="modal-content sync-modal">
+      <div class="modal-header">
+        <h2>🔄 Google Calendar 同步</h2>
+        <button class="btn-icon modal-close" id="btnCloseSync">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="syncStatus" class="sync-status">
+          <p>未连接 Google Calendar</p>
+        </div>
+        <div class="sync-actions">
+          <button class="btn-primary" id="btnGoogleAuth">🔑 授权连接</button>
+          <button class="btn-primary" id="btnSyncNow" style="display:none;">⬆️ 立即同步</button>
+          <button class="btn-secondary" id="btnDisconnect" style="display:none;">断开连接</button>
+        </div>
+        <div class="sync-log" id="syncLog"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 待办编辑模态框 -->
+  <div class="modal-overlay" id="editModal" style="display:none;">
+    <div class="modal-content edit-modal">
+      <div class="modal-header">
+        <h2>✏️ 编辑待办</h2>
+        <button class="btn-icon modal-close" id="btnCloseEdit">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="edit-form">
+          <input type="hidden" id="editId">
+          <div class="form-row">
+            <label>内容</label>
+            <input type="text" id="editContent">
+          </div>
+          <div class="form-row">
+            <label>日期</label>
+            <input type="date" id="editDate">
+          </div>
+          <div class="form-row">
+            <label>时间</label>
+            <input type="time" id="editTime">
+          </div>
+          <div class="form-row">
+            <label>标签</label>
+            <input type="text" id="editTags" placeholder="用逗号分隔">
+          </div>
+          <div class="form-row">
+            <label>优先级</label>
+            <select id="editPriority">
+              <option value="low">低</option>
+              <option value="medium">中</option>
+              <option value="high">高</option>
+              <option value="urgent">紧急</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>提醒</label>
+            <select id="editReminder">
+              <option value="none">不提醒</option>
+              <option value="0">准时提醒</option>
+              <option value="5">提前5分钟</option>
+              <option value="15">提前15分钟</option>
+              <option value="30">提前30分钟</option>
+              <option value="60">提前1小时</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" id="btnSaveEdit">保存</button>
+            <button class="btn-danger" id="btnDeleteTodo">删除</button>
+            <button class="btn-secondary" id="btnCancelEdit">取消</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS 模块 -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/todo.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/notification.js"></script>
+  <script src="js/google-sync.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

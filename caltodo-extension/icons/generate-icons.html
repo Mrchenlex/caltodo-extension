@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate PNG Icons</title></head>
+<body>
+<script>
+// 通过 Canvas 从 SVG 生成 PNG 文件
+const sizes = [16, 48, 128];
+
+sizes.forEach(size => {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // 背景渐变圆角矩形
+  const r = size * 0.2;
+  ctx.beginPath();
+  ctx.moveTo(r, 0);
+  ctx.lineTo(size - r, 0);
+  ctx.quadraticCurveTo(size, 0, size, r);
+  ctx.lineTo(size, size - r);
+  ctx.quadraticCurveTo(size, size, size - r, size);
+  ctx.lineTo(r, size);
+  ctx.quadraticCurveTo(0, size, 0, size - r);
+  ctx.lineTo(0, r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.closePath();
+
+  const grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, '#4f46e5');
+  grad.addColorStop(1, '#7c3aed');
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // 日历图标
+  const p = size * 0.18;
+  const w = size - p * 2;
+  const h = size - p * 2 - size * 0.06;
+  const top = p + size * 0.06;
+
+  // 日历主体
+  ctx.fillStyle = 'rgba(255,255,255,0.95)';
+  const cr = size * 0.06;
+  ctx.beginPath();
+  ctx.moveTo(p + cr, top);
+  ctx.lineTo(p + w - cr, top);
+  ctx.quadraticCurveTo(p + w, top, p + w, top + cr);
+  ctx.lineTo(p + w, top + h - cr);
+  ctx.quadraticCurveTo(p + w, top + h, p + w - cr, top + h);
+  ctx.lineTo(p + cr, top + h);
+  ctx.quadraticCurveTo(p, top + h, p, top + h - cr);
+  ctx.lineTo(p, top + cr);
+  ctx.quadraticCurveTo(p, top, p + cr, top);
+  ctx.closePath();
+  ctx.fill();
+
+  // 日历顶部横条
+  ctx.fillStyle = '#ef4444';
+  const barH = h * 0.22;
+  ctx.beginPath();
+  ctx.moveTo(p + cr, top);
+  ctx.lineTo(p + w - cr, top);
+  ctx.quadraticCurveTo(p + w, top, p + w, top + cr);
+  ctx.lineTo(p + w, top + barH);
+  ctx.lineTo(p, top + barH);
+  ctx.lineTo(p, top + cr);
+  ctx.quadraticCurveTo(p, top, p + cr, top);
+  ctx.closePath();
+  ctx.fill();
+
+  // 日历挂钩
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = Math.max(1, size * 0.06);
+  ctx.lineCap = 'round';
+  const hookY1 = top - size * 0.04;
+  const hookY2 = top + barH * 0.5;
+  const hookX1 = p + w * 0.3;
+  const hookX2 = p + w * 0.7;
+  ctx.beginPath(); ctx.moveTo(hookX1, hookY1); ctx.lineTo(hookX1, hookY2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(hookX2, hookY1); ctx.lineTo(hookX2, hookY2); ctx.stroke();
+
+  // 勾号 ✓
+  if (size >= 48) {
+    ctx.strokeStyle = '#4f46e5';
+    ctx.lineWidth = Math.max(1.5, size * 0.05);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    const cx = p + w * 0.5;
+    const cy = top + barH + (h - barH) * 0.55;
+    const s = w * 0.18;
+    ctx.beginPath();
+    ctx.moveTo(cx - s, cy);
+    ctx.lineTo(cx - s * 0.3, cy + s * 0.7);
+    ctx.lineTo(cx + s, cy - s * 0.5);
+    ctx.stroke();
+  }
+
+  // 下载
+  const link = document.createElement('a');
+  link.download = `icon${size}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+
+  // 显示结果
+  document.body.appendChild(document.createTextNode(`icon${size}.png 已生成 `));
+  document.body.appendChild(canvas);
+  document.body.appendChild(document.createElement('br'));
+});
+
+document.body.appendChild(document.createTextNode('✅ 所有图标已生成！请将下载的 PNG 文件放到 icons/ 目录中'));
+</script>
+</body>
+</html>
